@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,9 +9,12 @@
   <title>A Little Christmas Surprise</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
@@ -80,10 +84,13 @@
       <div class="reveal-details" id="revealDetails">
         <p class="reveal-kicker">Your Secret Santa is...</p>
         <h2 class="santa-name" aria-label="SOUJAN.">
-          <span class="santa-letter">S</span><span class="santa-letter">O</span><span class="santa-letter">U</span><span class="santa-letter">J</span><span class="santa-letter">A</span><span class="santa-letter">N</span><span class="santa-letter santa-dot">.</span>
+          <span class="santa-letter">S</span><span class="santa-letter">O</span><span class="santa-letter">U</span><span
+            class="santa-letter">J</span><span class="santa-letter">A</span><span class="santa-letter">N</span><span
+            class="santa-letter santa-dot">.</span>
         </h2>
         <p class="reveal-message">Merry Christmas, again! <span class="tiny-heart">♡</span></p>
-        <p class="reveal-sub">A little festive magic, a tiny bit of mischief, and lots of love — all wrapped up just for you.</p>
+        <p class="reveal-sub">A little festive magic, a tiny bit of mischief, and lots of love — all wrapped up just for
+          you.</p>
         <div class="sweet-note"><span>♡</span> You make the season a little brighter <span>♡</span></div>
         <button class="text-button" id="letterButton" type="button">A little note for you <span>↓</span></button>
       </div>
@@ -95,11 +102,15 @@
           <div class="envelope-back" aria-hidden="true"></div>
           <div class="envelope-letter-slot">
             <article class="letter-card" id="letterCard">
-              <div class="letter-top"><span>✧ A NOTE FROM YOUR SECRET SANTA ✧</span><span class="letter-bow">୨୧</span></div>
+              <div class="letter-top"><span>✧ A NOTE FROM YOUR SECRET SANTA ✧</span><span class="letter-bow">୨୧</span>
+              </div>
               <h2>Dear you,</h2>
-              <p>Christmas is a reminder that the smallest moments can become the sweetest memories. I hope this little surprise brings a smile, a bit of warmth, and something lovely to remember.</p>
-              <p>Keep being wonderfully you. Wishing you a season full of laughter, cosy moments, and unexpected magic.</p>
-              <p class="letter-signoff">With love, warm hugs & a little mystery, <strong>Your Secret Santa ♡</strong></p>
+              <p>Christmas is a reminder that the smallest moments can become the sweetest memories. I hope this little
+                surprise brings a smile, a bit of warmth, and something lovely to remember.</p>
+              <p>Keep being wonderfully you. Wishing you a season full of laughter, cosy moments, and unexpected magic.
+              </p>
+              <p class="letter-signoff">With love, warm hugs & a little mystery, <strong>Your Secret Santa ♡</strong>
+              </p>
               <div class="letter-seal" aria-hidden="true">♡</div>
             </article>
           </div>
@@ -119,15 +130,17 @@
         <p>Some things are better felt than explained.</p>
       </div>
       <div class="video-frame">
-        <video id="asciiVideo" autoplay muted loop playsinline preload="auto">
+        <video id="asciiVideo" playsinline muted loop autoplay preload="auto">
           <source src="/ascii-eye-fixed.mp4" type="video/mp4">
-          Your browser does not support HTML video.
         </video>
-        <div class="video-corner corner-tl"></div><div class="video-corner corner-br"></div>
+        <div class="video-corner corner-tl"></div>
+        <div class="video-corner corner-br"></div>
       </div>
       <p class="video-caption">A moment, just for you <span>✦</span></p>
       <p class="video-love-note">P.S. Sending you the biggest Christmas hug. <span>♡</span></p>
-      <p class="video-error hidden" id="videoError">The video couldn't load. Check that <code>/ascii-eye-fixed.mp4</code> is available in <code>public/</code>.</p>
+      <p class="video-error hidden" id="videoError">The video couldn't load. Check that
+        <code>/ascii-eye-fixed.mp4</code> is available in <code>public/</code>.
+      </p>
     </section>
   </main>
 
@@ -136,7 +149,9 @@
   </footer>
 
   <!-- Add your own licensed audio file at public/christmas-music.mp3 -->
-  <audio id="christmasMusic" src="/christmas-music.mp3" loop preload="none"></audio>
+  <audio id="christmasMusic" src="/christmas-music.mp3" loop preload="auto">
+  </audio>
   <script src="./script.js"></script>
 </body>
+
 </html>
