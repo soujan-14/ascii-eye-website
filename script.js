@@ -92,8 +92,6 @@
     videoSection.classList.remove("hidden");
     santaRevealed = true;
     sequenceRunning = false;
-    // Keep the same working video asset; reload it only after the reveal.
-    video.load();
     playVideo();
   }
 
