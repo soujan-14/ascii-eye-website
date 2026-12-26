@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/ascii-eye-fixed.mp4",
+      "destination": "/public/ascii-eye-fixed.mp4"
+    },
+    {
+      "source": "/christmas-music.mp3",
+      "destination": "/public/christmas-music.mp3"
+    }
+  ]
+}
