@@ -67,8 +67,25 @@
     if (!santaRevealed || !video) return;
     video.muted = true; // Muted autoplay is the most widely supported browser option.
     video.playsInline = true;
-    try { await video.play(); }
-    catch (error) { console.info("Autoplay was blocked by the browser:", error); }
+    try {
+      await video.play();
+      console.info("Video playing:", {
+        currentSrc: video.currentSrc,
+        readyState: video.readyState,
+        error: video.error
+      });
+    } catch (error) {
+      console.warn("Video autoplay was blocked or failed:", error, {
+        currentSrc: video.currentSrc,
+        readyState: video.readyState,
+        error: video.error
+      });
+    }
+  }
+
+  // Ensure the video does not play before the Secret Santa reveal.
+  if (video && !video.paused) {
+    video.pause();
   }
 
   function showVideoSection() {
@@ -154,8 +171,52 @@
   }, { threshold: 0.2 });
   videoObserver.observe(videoSection);
 
-  video.addEventListener("error", () => videoError.classList.remove("hidden"));
-  video.addEventListener("canplay", () => videoError.classList.add("hidden"));
+  video.addEventListener("loadedmetadata", () => {
+    console.info("Video loadedmetadata:", {
+      currentSrc: video.currentSrc,
+      readyState: video.readyState,
+      error: video.error
+    });
+  });
+
+  video.addEventListener("canplay", () => {
+    videoError.classList.add("hidden");
+    console.info("Video canplay:", {
+      currentSrc: video.currentSrc,
+      readyState: video.readyState,
+      error: video.error
+    });
+  });
+
+  video.addEventListener("error", () => {
+    videoError.classList.remove("hidden");
+    console.error("Video error:", {
+      currentSrc: video.currentSrc,
+      readyState: video.readyState,
+      error: video.error
+    });
+  });
+
+  music.addEventListener("canplay", () => {
+    console.info("Audio canplay:", {
+      currentSrc: music.currentSrc,
+      readyState: music.readyState,
+      error: music.error
+    });
+    if (music.paused && musicLabel.textContent === "Music unavailable") {
+      musicLabel.textContent = "Play music";
+    }
+  });
+
+  music.addEventListener("error", () => {
+    console.error("Audio error:", {
+      currentSrc: music.currentSrc,
+      readyState: music.readyState,
+      error: music.error
+    });
+    musicToggle.setAttribute("aria-pressed", "false");
+    musicLabel.textContent = "Music unavailable";
+  });
 
   musicToggle.addEventListener("click", async () => {
     if (music.paused) {
@@ -164,8 +225,13 @@
         musicToggle.setAttribute("aria-pressed", "true");
         musicLabel.textContent = "Pause music";
       } catch (error) {
-        musicLabel.textContent = "Add music file";
-        console.info("Add public/christmas-music.mp3 to enable music.");
+        musicToggle.setAttribute("aria-pressed", "false");
+        musicLabel.textContent = "Music unavailable";
+        console.error("Audio playback failed:", error, {
+          currentSrc: music.currentSrc,
+          readyState: music.readyState,
+          error: music.error
+        });
       }
     } else {
       music.pause();

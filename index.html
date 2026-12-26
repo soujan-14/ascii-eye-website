@@ -119,15 +119,15 @@
         <p>Some things are better felt than explained.</p>
       </div>
       <div class="video-frame">
-        <video id="asciiVideo" playsinline muted loop autoplay preload="auto">
-          <source src="./public/ascii-eye-fixed.mp4" type="video/mp4">
+        <video id="asciiVideo" autoplay muted loop playsinline preload="auto">
+          <source src="/ascii-eye-fixed.mp4" type="video/mp4">
           Your browser does not support HTML video.
         </video>
         <div class="video-corner corner-tl"></div><div class="video-corner corner-br"></div>
       </div>
       <p class="video-caption">A moment, just for you <span>✦</span></p>
       <p class="video-love-note">P.S. Sending you the biggest Christmas hug. <span>♡</span></p>
-      <p class="video-error hidden" id="videoError">The video couldn't load. Check that <code>public/ascii-eye-fixed.mp4</code> is in the project folder.</p>
+      <p class="video-error hidden" id="videoError">The video couldn't load. Check that <code>/ascii-eye-fixed.mp4</code> is available in <code>public/</code>.</p>
     </section>
   </main>
 
@@ -136,7 +136,7 @@
   </footer>
 
   <!-- Add your own licensed audio file at public/christmas-music.mp3 -->
-  <audio id="christmasMusic" src="./public/christmas-music.mp3" loop preload="none"></audio>
+  <audio id="christmasMusic" src="/christmas-music.mp3" loop preload="none"></audio>
   <script src="./script.js"></script>
 </body>
 </html>

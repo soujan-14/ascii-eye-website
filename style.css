@@ -442,7 +442,7 @@ h1 em { color: var(--gold-bright); font-weight: 400; }
 .video-heading p { color: var(--muted); font: 17px var(--serif); margin: 0 0 28px; }
 .video-frame { position: relative; width: min(900px, 100%); margin: auto; border: 1px solid rgba(216,189,130,.5); padding: 8px; background: rgba(0,0,0,.4); box-shadow: 0 25px 90px rgba(0,0,0,.35); }
 .video-frame video { display: block; width: 100%; height: min(68vh, 620px); min-height: 300px; object-fit: contain; background: #000; }
-.video-corner { position: absolute; width: 24px; height: 24px; border-color: var(--gold-bright); border-style: solid; z-index: 2; }
+.video-corner { position: absolute; width: 24px; height: 24px; border-color: var(--gold-bright); border-style: solid; z-index: 2; pointer-events: none; }
 .corner-tl { top: 2px; left: 2px; border-width: 1px 0 0 1px; } .corner-br { right: 2px; bottom: 2px; border-width: 0 1px 1px 0; }
 .video-caption { color: var(--gold); font: italic 17px var(--serif); letter-spacing: .05em; margin: 18px 0 0; }
 .video-caption span { color: var(--rose); padding-left: 7px; }
